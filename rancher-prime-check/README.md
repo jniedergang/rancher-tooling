@@ -18,6 +18,26 @@ can prove that an air-gapped registry holds the Prime images and not Docker Hub 
 *Screenshots from a real run on a fresh Rancher Prime v2.15.4: even with the Prime image, an empty
 `system-default-registry` made CoreDNS come from Docker Hub.*
 
+## Quickstart
+
+1. **Download** `rancher-prime-check.pyz` from the
+   [latest release](https://github.com/jniedergang/rancher-tooling/releases/latest). You only need
+   Python 3.9 or later.
+2. **Create a read-only API token.** In Rancher, use a user with the **Read-only** global role, open
+   *Account & API Keys*, create a key, and save it to a file:
+   ```bash
+   echo -n 'token-xxxxx:yyyy' > token.txt
+   ```
+3. **Run the audit:**
+   ```bash
+   python3 rancher-prime-check.pyz audit --rancher-url https://rancher.example.com \
+     --token-file token.txt --out report
+   ```
+4. **Open `report/report.html`** in a browser. Fix the findings, starting with the critical ones,
+   then run the audit again. The exit code is `0` when there is no finding at all.
+
+Air-gapped? Add `--offline --mirror <your registry>`; see [Air-gapped installations](#air-gapped-installations).
+
 ## What it does, and what it never does
 
 It reads through the Kubernetes API only: every request is an HTTP `GET` (Rancher API mode) or a
