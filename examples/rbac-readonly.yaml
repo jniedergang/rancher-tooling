@@ -1,0 +1,41 @@
+# Kubeconfig mode only: a read-only ClusterRole with exactly what rancher-prime-check reads.
+# (Rancher API mode: use a Rancher user with the "Read-only" global role and its API token.)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rancher-prime-check
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rancher-prime-check
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "nodes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get"]
+  - apiGroups: ["management.cattle.io"]
+    resources: ["settings", "clusters"]
+    verbs: ["get", "list"]
+  - apiGroups: ["provisioning.cattle.io"]
+    resources: ["clusters"]
+    verbs: ["get", "list"]
+  - apiGroups: ["scc.cattle.io"]
+    resources: ["registrations"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: rancher-prime-check
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: rancher-prime-check
+subjects:
+  - kind: ServiceAccount
+    name: rancher-prime-check
+    namespace: default

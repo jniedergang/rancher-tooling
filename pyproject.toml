@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rancher-prime-check"
+dynamic = ["version"]
+description = "Read-only report: do your Rancher installations use SUSE Rancher Prime sources?"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+rancher-prime-check = "rancher_prime_check.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rancher_prime_check*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "rancher_prime_check.__version__"}
