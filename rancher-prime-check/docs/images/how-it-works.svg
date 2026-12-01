@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="How rancher-prime-check works: read-only collection from Rancher and its clusters, optional mirror verification against registry.rancher.com, rules, then HTML, JSON and CSV reports">
+  <rect width="960" height="380" rx="14" fill="#ffffff"/>
+  <rect x="1" y="1" width="958" height="378" rx="14" fill="none" stroke="#dfe5e3"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6b66"/></marker>
+  </defs>
+
+  <!-- column 1: sources -->
+  <text x="40" y="44" font-size="13" font-weight="700" fill="#2a7e5a" letter-spacing="1">1. COLLECT (READ-ONLY)</text>
+  <rect x="40" y="60" width="250" height="130" rx="10" fill="#0c322c"/>
+  <text x="58" y="88" font-size="16" font-weight="700" fill="#ffffff">Rancher (local cluster)</text>
+  <text x="58" y="112" font-size="13" fill="#90ebcd">Rancher image, version</text>
+  <text x="58" y="131" font-size="13" fill="#90ebcd">system-default-registry</text>
+  <text x="58" y="150" font-size="13" fill="#90ebcd">SCC registration</text>
+  <text x="58" y="169" font-size="13" fill="#90ebcd">registry settings per cluster</text>
+  <rect x="40" y="206" width="250" height="84" rx="10" fill="#eaf8f1" stroke="#30ba78"/>
+  <text x="58" y="233" font-size="16" font-weight="700" fill="#0c322c">Every downstream cluster</text>
+  <text x="58" y="256" font-size="13" fill="#1d2422">running pod images</text>
+  <text x="58" y="275" font-size="13" fill="#1d2422">images cached on nodes</text>
+  <text x="40" y="318" font-size="12.5" fill="#5d6b66">one read-only Rancher API token, or kubeconfigs,</text>
+  <text x="40" y="336" font-size="12.5" fill="#5d6b66">or a snapshot carried out of an air gap</text>
+
+  <!-- column 2: references -->
+  <text x="352" y="44" font-size="13" font-weight="700" fill="#2a7e5a" letter-spacing="1">2. COMPARE</text>
+  <rect x="352" y="60" width="250" height="92" rx="10" fill="#ffffff" stroke="#0c322c" stroke-width="1.5"/>
+  <text x="370" y="88" font-size="16" font-weight="700" fill="#0c322c">Prime chart index</text>
+  <text x="370" y="111" font-size="13" fill="#1d2422">is this version a Prime release?</text>
+  <text x="370" y="130" font-size="13" fill="#1d2422">latest Prime patch of the minor</text>
+  <rect x="352" y="168" width="250" height="122" rx="10" fill="#ffffff" stroke="#0c322c" stroke-width="1.5"/>
+  <text x="370" y="196" font-size="16" font-weight="700" fill="#0c322c">registry.rancher.com</text>
+  <text x="370" y="219" font-size="13" fill="#1d2422">image IDs of the Prime list,</text>
+  <text x="370" y="238" font-size="13" fill="#1d2422">compared with your mirror</text>
+  <text x="370" y="257" font-size="13" fill="#1d2422">and with Docker Hub</text>
+  <text x="370" y="276" font-size="12" fill="#5d6b66">(optional: --verify-mirror)</text>
+
+  <!-- column 3: report -->
+  <text x="664" y="44" font-size="13" font-weight="700" fill="#2a7e5a" letter-spacing="1">3. REPORT</text>
+  <rect x="664" y="60" width="256" height="230" rx="10" fill="#f6f8f7" stroke="#dfe5e3"/>
+  <text x="682" y="88" font-size="16" font-weight="700" fill="#0c322c">10 checks, 3 verdicts</text>
+  <rect x="682" y="102" width="52" height="22" rx="4" fill="#2a7e5a"/><text x="708" y="118" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">pass</text>
+  <rect x="742" y="102" width="66" height="22" rx="4" fill="#c2410c"/><text x="775" y="118" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">finding</text>
+  <rect x="816" y="102" width="92" height="22" rx="4" fill="#e2e6e4"/><text x="862" y="118" font-size="12.5" font-weight="700" fill="#0c322c" text-anchor="middle">not evaluable</text>
+  <text x="682" y="152" font-size="13" fill="#1d2422">report.html  (one self-contained file)</text>
+  <text x="682" y="174" font-size="13" fill="#1d2422">report.json  (input of merge)</text>
+  <text x="682" y="196" font-size="13" fill="#1d2422">findings.csv, images.csv</text>
+  <text x="682" y="226" font-size="13" fill="#1d2422">exit code 0 / 1 / 2 for pipelines</text>
+  <text x="682" y="256" font-size="12.5" fill="#5d6b66">missing data never counts as a pass</text>
+
+  <path d="M292 125 H348" stroke="#5d6b66" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M292 248 H348" stroke="#5d6b66" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M604 175 H660" stroke="#5d6b66" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="352" y="312" width="568" height="40" rx="20" fill="#30ba78"/>
+  <text x="636" y="337" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Read-only: GET requests only, no secret read, nothing changed</text>
+</svg>

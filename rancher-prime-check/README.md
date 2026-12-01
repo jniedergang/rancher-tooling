@@ -11,6 +11,13 @@ they come from tells them apart. The tool reads where every Rancher component, r
 cached node image comes from, compares the running version with the Prime chart repository, and
 can prove that an air-gapped registry holds the Prime images and not Docker Hub copies.
 
+![How it works: read-only collection, comparison with the Prime chart index and registry, report](docs/images/how-it-works.svg)
+
+![Report summary: verdict, counters and the Rancher server](docs/images/report-summary.png)
+
+*Screenshots from a real run on a fresh Rancher Prime v2.15.4: even with the Prime image, an empty
+`system-default-registry` made CoreDNS come from Docker Hub.*
+
 ## What it does, and what it never does
 
 It reads through the Kubernetes API only: every request is an HTTP `GET` (Rancher API mode) or a
@@ -100,6 +107,25 @@ An unknown registry is a finding until you declare it with `--mirror`.
 
 Exit code: `0` no finding, `1` findings without critical, `2` at least one critical finding,
 `3` usage error or no data readable.
+
+## What the report looks like
+
+Every check, sorted by status and severity, with why it matters and how to fix it:
+
+![Checks: findings first, then not evaluable, then passed checks](docs/images/report-checks.png)
+
+A finding lists the affected images:
+
+![An expanded finding: Rancher images pulled from Docker Hub](docs/images/report-finding.png)
+
+Mirror verification of the 199 images of Prime v2.15.4, here against Docker Hub used as a mirror
+filled from the wrong source: 21 Prime-only images are missing and 23 are different builds.
+
+![Mirror verification finding with missing and Community images](docs/images/report-mirror.png)
+
+Every running and cached image with its registry and class:
+
+![Image table by cluster, source, class and registry](docs/images/report-images.png)
 
 ## Outputs
 
